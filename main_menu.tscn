@@ -1,0 +1,85 @@
+[gd_scene load_steps=6 format=3 uid="uid://byvfm6jqf6lrp"]
+
+[ext_resource type="Texture2D" uid="uid://cxwcfm1lmxek" path="res://logo.png" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://cusxv4h1w43b1" path="res://main_menu.gd" id="1_fu7sn"]
+[ext_resource type="FontFile" uid="uid://dinq6gt5dkqld" path="res://pixelatedczs.ttf" id="2_7vrkn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fu7sn"]
+bg_color = Color(1.222521e-05, 0.4166817, 0.76286674, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nlkkf"]
+bg_color = Color(0.7176471, 0.18431373, 0.9607843, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 1)
+
+[node name="main menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fu7sn")
+
+[node name="Logo" type="Sprite2D" parent="."]
+position = Vector2(576, 320)
+scale = Vector2(5.1470923, 5.147091)
+texture = ExtResource("1_06t4h")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[node name="quit" type="Button" parent="."]
+layout_mode = 0
+offset_left = 712.0
+offset_top = 424.0
+offset_right = 912.0
+offset_bottom = 492.0
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_7vrkn")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_fu7sn")
+text = "QUIT"
+
+[node name="play" type="Button" parent="."]
+layout_mode = 0
+offset_left = 232.0
+offset_top = 424.0
+offset_right = 432.0
+offset_bottom = 492.0
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_7vrkn")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_nlkkf")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_nlkkf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_nlkkf")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_nlkkf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nlkkf")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_nlkkf")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_nlkkf")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_nlkkf")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nlkkf")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_nlkkf")
+theme_override_styles/focus = SubResource("StyleBoxFlat_nlkkf")
+text = "PLAY"
+
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]

@@ -1,0 +1,81 @@
+[gd_scene load_steps=10 format=3 uid="uid://5r2f0ic2ycp"]
+
+[ext_resource type="Script" uid="uid://ls0r6kfrgc1h" path="res://moving_platform.gd" id="1_hrpga"]
+[ext_resource type="Texture2D" uid="uid://bsi0m3e78j46t" path="res://moving platform.png" id="1_q06lf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hrpga"]
+size = Vector2(32, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q06lf"]
+size = Vector2(32, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f8lbu"]
+size = Vector2(34, 7)
+
+[sub_resource type="Gradient" id="Gradient_hrpga"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_f8lbu"]
+gradient = SubResource("Gradient_hrpga")
+fill = 1
+fill_from = Vector2(0.5186916, 0.5140187)
+fill_to = Vector2(1, 0.73364484)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oaxfr"]
+size = Vector2(34, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n0cw3"]
+size = Vector2(32, 5)
+
+[node name="moving platform" type="CharacterBody2D"]
+collision_layer = 10
+collision_mask = 10
+script = ExtResource("1_hrpga")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_hrpga")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_q06lf")
+
+[node name="interact area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interact area"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_q06lf")
+
+[node name="wall_hitbox" type="Area2D" parent="."]
+collision_layer = 2147483648
+collision_mask = 2147483648
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall_hitbox"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_f8lbu")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(0.5000001, -0.5)
+scale = Vector2(0.70312506, 0.234375)
+color = Color(1, 0, 1, 1)
+texture = SubResource("GradientTexture2D_f8lbu")
+
+[node name="hurtbox" type="Area2D" parent="."]
+collision_layer = 48
+collision_mask = 48
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_oaxfr")
+
+[node name="player area" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player area"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_n0cw3")
+
+[connection signal="area_entered" from="interact area" to="." method="_on_interact_area_entered"]
+[connection signal="area_exited" from="interact area" to="." method="_on_interact_area_exited"]
+[connection signal="area_entered" from="player area" to="." method="_on_player_area_entered"]
+[connection signal="area_exited" from="player area" to="." method="_on_player_area_exited"]

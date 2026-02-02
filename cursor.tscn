@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cno4vdkssgnxo"]
+
+[ext_resource type="Script" uid="uid://c7grd2dycj2wp" path="res://cursor.gd" id="1_fsq4c"]
+[ext_resource type="Script" uid="uid://cyh8a602u8tj5" path="res://cursor_area.gd" id="2_5l68f"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5l68f"]
+radius = 9.0
+height = 24.0
+
+[node name="cursor" type="CharacterBody2D"]
+script = ExtResource("1_fsq4c")
+
+[node name="cursor_area" type="Area2D" parent="."]
+script = ExtResource("2_5l68f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="cursor_area"]
+position = Vector2(8, 2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_5l68f")

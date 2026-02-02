@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3 uid="uid://c6dik6sx0rkye"]
+
+[ext_resource type="Script" uid="uid://dy5p0s1tijijh" path="res://bullet.gd" id="1_v8qja"]
+[ext_resource type="Texture2D" uid="uid://b3hfubu2epu5s" path="res://enemy bullet.png" id="2_v8qja"]
+
+[node name="bullet" type="CharacterBody2D"]
+script = ExtResource("1_v8qja")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 3.1415927
+texture = ExtResource("2_v8qja")
+
+[node name="wall_hitbox" type="Area2D" parent="."]
+rotation = 3.1415927
+collision_layer = 2147483648
+collision_mask = 2147483648
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="wall_hitbox"]
+position = Vector2(-6.7325563, 2.7984881)
+polygon = PackedVector2Array(3.7325563, 1.2015119, 13.732556, 1.2015119, 8.732556, 1.2015116, 8.732556, -6.798488, 13.732556, -6.798488, 3.7325563, -6.798488, 3.7325563, -5.798488, 0.73255634, -5.798488, 0.73255634, -4.798488, -0.26744366, -4.798488, -0.26744366, -3.7984881, -1.2674437, -3.7984881, -1.2674437, -1.7984881, -0.26744366, -1.7984881, -0.26744366, -0.79848814, 0.73255634, -0.79848814, 0.73255634, 0.20151186, 3.7325563, 0.20151186)
+
+[node name="hurtbox" type="Area2D" parent="."]
+rotation = 3.1415927
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="hurtbox"]
+position = Vector2(-6.7325563, 2.7984881)
+polygon = PackedVector2Array(3.7325563, 1.2015119, 13.732556, 1.2015119, 13.732556, 0.20151186, 14.732556, 0.20151186, 14.732556, -5.798488, 13.732556, -5.798488, 13.732556, -6.798488, 3.7325563, -6.798488, 3.7325563, -5.798488, 0.73255634, -5.798488, 0.73255634, -4.798488, -0.26744366, -4.798488, -0.26744366, -3.7984881, -1.2674437, -3.7984881, -1.2674437, -1.7984881, -0.26744366, -1.7984881, -0.26744366, -0.79848814, 0.73255634, -0.79848814, 0.73255634, 0.20151186, 3.7325563, 0.20151186)
+
+[connection signal="area_entered" from="wall_hitbox" to="." method="_on_wall_hitbox_area_entered"]
+[connection signal="area_entered" from="hurtbox" to="." method="_on_hurtbox_area_entered"]
